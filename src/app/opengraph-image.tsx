@@ -4,6 +4,7 @@ import path from "node:path";
 import { PORTFOLIO } from "@/data/portfolio";
 
 export const runtime = "nodejs";
+export const dynamic = "force-static";
 export const alt = `${PORTFOLIO.identity.fullDomain.toLowerCase()} — ${PORTFOLIO.identity.role}`;
 export const size = {
   width: 1200,

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PORTFOLIO, ProjectItem } from "@/data/portfolio";
+import { PORTFOLIO, ProjectItem, withBasePath } from "@/data/portfolio";
 import { EditorialText } from "./EditorialText";
 
 const VERTEX_SHADER = `
@@ -153,7 +153,7 @@ export function WorkCarouselSection() {
     }> = [];
 
     projects.forEach((project, idx) => {
-      const texture = loader.load(project.image, (tex) => {
+      const texture = loader.load(withBasePath(project.image), (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         const img = tex.image as HTMLImageElement | undefined;
         if (img && img.width && img.height) {
@@ -458,7 +458,7 @@ export function WorkCarouselSection() {
               className="snap-center shrink-0 w-[85vw] sm:w-[460px] aspect-[3/2] overflow-hidden rounded-xl border border-[#E7E1D7]/15 bg-[#121212] text-left"
             >
               <img
-                src={project.image}
+                src={withBasePath(project.image)}
                 alt={project.title}
                 className="h-full w-full object-cover"
               />
@@ -505,7 +505,7 @@ export function WorkCarouselSection() {
 
             <div className="mt-6 overflow-hidden rounded-lg border border-[#E7E1D7]/15">
               <img
-                src={selectedProject.image}
+                src={withBasePath(selectedProject.image)}
                 alt={selectedProject.title}
                 className="aspect-[3/2] w-full object-cover"
               />

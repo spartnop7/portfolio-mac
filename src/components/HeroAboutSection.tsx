@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PORTFOLIO } from "@/data/portfolio";
+import { PORTFOLIO, withBasePath } from "@/data/portfolio";
 import { EditorialText } from "./EditorialText";
 import { AnimatedRule } from "./AnimatedRule";
 import { DotExpandButton } from "./DotExpandButton";
@@ -162,7 +162,7 @@ export function HeroAboutSection({ onWorkClick }: HeroAboutSectionProps) {
             />
             <img
               ref={stickyImgRef}
-              src={PORTFOLIO.hero.portraitImage}
+              src={withBasePath(PORTFOLIO.hero.portraitImage)}
               alt={PORTFOLIO.hero.portraitAlt}
               className="relative z-10 h-full w-full object-cover object-top"
             />
