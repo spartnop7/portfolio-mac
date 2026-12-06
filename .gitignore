@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.env*
+.DS_Store
+portfolio-project.zip
+yashdeshmukh-mac-export/

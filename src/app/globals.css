@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+:root {
+  --black: #0b0b0b;
+  --sand: #e7e1d7;
+  --orange: #f34213;
+  --white: #ffffff;
+  --hairline: rgba(231, 225, 215, 0.25);
+
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-highlight: rgba(255, 255, 255, 0.40);
+  --glass-shadow: rgba(0, 0, 0, 0.30);
+
+  --button-097-color: #e7e1d7;
+  --button-097-color-background: #f34213;
+  --button-097-hover-color: #0b0b0b;
+  --button-097-hover-color-background: #e7e1d7;
+  --button-097-color-focus: #e7e1d7;
+  --button-097-border-radius: 0.5em;
+  --button-097-dot-border-radius: 0.25em;
+  --button-097-padding-right: 0.75em;
+  --button-097-padding-left: 1em;
+  --button-097-gap: 0.375em;
+  --button-097-dot-size: 0.5em;
+  --button-097-focus-inset: -0.125em;
+  --button-097-offset: -0.125em;
+  --button-097-ease-hover: cubic-bezier(0.32, 0.72, 0, 1);
+  --button-097-ease-focus: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--black);
+    color: var(--sand);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--black);
+    color: var(--sand);
+    font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--orange);
+    color: var(--black);
+  }
+}
+
+/* Editorial Display Font & Signature .playfair-o */
+.font-display-sans {
+  font-family: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.playfair-o {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400;
+  display: inline-block;
+  position: relative;
+  left: -0.075em;
+}
+
+/* Global Gutters */
+.padding-global {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .padding-global {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .padding-global {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* Typography Scales matching tomdekoning.work */
+.hero-wordmark {
+  font-family: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 11.2vw;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.manifesto-heading {
+  font-family: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 8.5vw;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.work-extreme-heading {
+  font-family: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 32vw;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.carousel-title {
+  font-family: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.marquee-text {
+  font-family: var(--font-display), "Space Grotesk", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 15vw;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .hero-wordmark {
+    font-size: 10.6vw;
+    letter-spacing: -0.03em;
+  }
+
+  .manifesto-heading {
+    font-size: 13.5vw;
+    letter-spacing: -0.03em;
+  }
+
+  .work-extreme-heading {
+    font-size: 31vw;
+    letter-spacing: -0.03em;
+  }
+
+  .carousel-title {
+    font-size: 9.2vw;
+  }
+}
+
+/* Frosted Glass Nav Pill */
+.nav-button {
+  background: var(--glass-bg);
+  border: 0.5px solid var(--glass-border);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow:
+    inset 0.5px 0.5px 0px var(--glass-highlight),
+    0px 20px 40px var(--glass-shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Dot-to-Pill CTA (.button-097) */
+.button-097 {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--button-097-border-radius);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  font-family: var(--font-display), "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.button-097:focus-visible {
+  box-shadow: 0 0 0 2px var(--black), 0 0 0 4px var(--button-097-color-focus);
+}
+
+.button-097__layer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-097-gap);
+  height: 3rem;
+  width: 100%;
+  padding-left: var(--button-097-padding-left);
+  padding-right: calc(var(--button-097-padding-right) + var(--button-097-dot-size) + var(--button-097-gap));
+  border-radius: var(--button-097-border-radius);
+}
+
+.button-097__default {
+  background-color: var(--button-097-color-background);
+  color: var(--button-097-color);
+}
+
+.button-097__hover {
+  pointer-events: none;
+  background-color: var(--button-097-hover-color-background);
+  color: var(--button-097-hover-color);
+  clip-path: inset(
+    calc(50% - var(--button-097-dot-size) * 0.5)
+    var(--button-097-padding-right)
+    calc(50% - var(--button-097-dot-size) * 0.5)
+    calc(100% - (var(--button-097-dot-size) + var(--button-097-padding-right)))
+    round var(--button-097-dot-border-radius)
+  );
+  transition: clip-path 0.55s var(--button-097-ease-hover) 0.05s;
+}
+
+.button-097:hover .button-097__hover,
+.button-097:focus-visible .button-097__hover {
+  clip-path: inset(0% 0% 0% 0% round var(--button-097-border-radius));
+}
+
+.button-097__text {
+  display: inline-block;
+  transition: transform 0.55s var(--button-097-ease-hover) 0.05s;
+}
+
+.button-097:hover .button-097__text,
+.button-097:focus-visible .button-097__text {
+  transform: translate3d(var(--button-097-offset), 0, 0);
+}
+
+/* Split-character vertical stagger roll matching tomdekoning.work baseline alignment */
+.stagger-link {
+  display: inline-block;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.stagger-link__inner {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.05;
+}
+
+.stagger-link__layer {
+  display: block;
+  white-space: nowrap;
+}
+
+.stagger-link__layer--hover {
+  position: absolute;
+  inset: 0;
+  color: var(--orange);
+}
+
+.stagger-link__char {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--char-index, 0) * 18ms);
+}
+
+.stagger-link__layer--hover .stagger-link__char {
+  transform: translate3d(0, 115%, 0);
+}
+
+.stagger-link:hover .stagger-link__layer--current .stagger-link__char,
+.stagger-link:focus-visible .stagger-link__layer--current .stagger-link__char {
+  transform: translate3d(0, -115%, 0);
+}
+
+.stagger-link:hover .stagger-link__layer--hover .stagger-link__char,
+.stagger-link:focus-visible .stagger-link__layer--hover .stagger-link__char {
+  transform: translate3d(0, 0%, 0);
+}
+
+/* Two-column editorial narrative */
+.narrative-2col {
+  column-count: 2;
+  column-gap: 2rem;
+}
+
+@media (max-width: 479px) {
+  .narrative-2col {
+    column-count: 1;
+  }
+}
+
+/* Continuous Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
